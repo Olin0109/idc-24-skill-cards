@@ -1,0 +1,1 @@
+# IDC 24 Skill Cards\n\nStatic GitHub Pages site generated from the local IDC 24 skill preparation board.\n

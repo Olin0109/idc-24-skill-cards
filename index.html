@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IDC 24项技巧发展准备板</title>
+  <meta name="description" content="IDC 24项技巧发展准备板，按正反两面组织，支持手机查阅和打印。" />
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #60717c;
+      --paper: #f7f9fa;
+      --surface: #ffffff;
+      --line: #d7dee2;
+      --line-strong: #1f2933;
+      --teal: #006c75;
+      --teal-soft: #e6f4f5;
+      --amber: #b7791f;
+      --amber-soft: #fff7e6;
+      --shadow: 0 18px 45px rgba(17, 24, 39, 0.10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { color-scheme: light; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #eef6f7 0, transparent 34rem), var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: 0;
+      text-wrap: pretty;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    button:hover { border-color: var(--teal); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(0, 108, 117, 0.24);
+      outline-offset: 2px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .slate-mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      white-space: nowrap;
+    }
+
+    .icon-button svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .skill-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .skill-tab {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      text-align: left;
+      background: transparent;
+    }
+
+    .skill-tab .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #eef2f4;
+      color: #24313a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .skill-tab .label {
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .skill-tab[aria-selected="true"] {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .workspace {
+      padding: 28px clamp(16px, 4vw, 48px) 42px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .title-block h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .title-block p {
+      max-width: 820px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .mobile-picker {
+      display: none;
+      width: 100%;
+      margin: 0 0 16px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow-x: auto;
+      gap: 8px;
+    }
+
+    .mobile-picker button {
+      flex: 0 0 auto;
+      padding: 0 14px;
+      font-weight: 750;
+    }
+
+    .mobile-picker button[aria-selected="true"] {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .view-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      min-width: 190px;
+    }
+
+    .view-toggle button {
+      border: 0;
+      min-height: 44px;
+      font-weight: 750;
+      background: transparent;
+    }
+
+    .view-toggle button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .board-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 0.42fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sheet {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3vw, 34px);
+      min-height: 690px;
+      overflow: hidden;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      width: 20px;
+      height: 20px;
+      border: 5px solid var(--ink);
+      border-radius: 50%;
+      opacity: 0.9;
+    }
+
+    .sheet.front::before { left: 24px; }
+    .sheet.back::before { right: 24px; }
+
+    .sheet-header {
+      display: grid;
+      grid-template-columns: 92px 1fr 90px;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .sheet-title {
+      text-align: center;
+    }
+
+    .sheet-title h3 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .sheet-title .skill-name {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .side-label {
+      text-align: right;
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .wordmark {
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .section h4 {
+      margin: 0 0 9px;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: minmax(82px, max-content) 1fr;
+      gap: 8px;
+      align-items: baseline;
+      margin: 7px 0;
+    }
+
+    .field .label {
+      font-weight: 850;
+      color: var(--ink);
+    }
+
+    .line-text {
+      border-bottom: 1.7px solid var(--line-strong);
+      padding-bottom: 3px;
+      min-height: 28px;
+    }
+
+    .steps, .arrange-list, .summary-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li, .arrange-list li, .summary-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      align-items: start;
+      border-bottom: 1px solid var(--line-strong);
+      padding: 2px 0 5px;
+    }
+
+    .steps .marker, .arrange-list .marker {
+      font-weight: 850;
+      color: var(--teal);
+    }
+
+    .signals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .signal-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: #fbfcfd;
+    }
+
+    .signal-box strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .control-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.07);
+    }
+
+    .control-card h4 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .control-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #2f3d46;
+    }
+
+    .control-card li { margin: 8px 0; }
+
+    .mini-meta {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .star-note {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(183, 121, 31, 0.35);
+      border-radius: var(--radius);
+      background: var(--amber-soft);
+      color: #5f3f0c;
+      font-weight: 700;
+    }
+
+    .star-note.visible { display: block; }
+
+    .disclaimer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .print-stack {
+      display: none;
+    }
+
+    .empty {
+      padding: 24px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .workspace { padding-top: 18px; }
+      .mobile-picker { display: flex; }
+      .topbar { flex-direction: column; }
+      .view-toggle { width: 100%; }
+      .board-shell { grid-template-columns: 1fr; }
+      .control-card { order: -1; }
+      .sheet { min-height: 0; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      .sheet-header {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .wordmark, .side-label { text-align: center; }
+      .sheet::before { display: none; }
+      .signals { grid-template-columns: 1fr; }
+      .field { grid-template-columns: 1fr; }
+      .title-block h2 { font-size: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      @page {
+        size: Letter portrait;
+        margin: 0.45in;
+      }
+
+      html, body {
+        background: #fff;
+        color: #000;
+      }
+
+      .app {
+        display: none !important;
+      }
+
+      .print-stack {
+        display: block;
+      }
+
+      .print-page {
+        page-break-after: always;
+        min-height: 9.95in;
+        padding: 0;
+      }
+
+      .print-page:last-child {
+        page-break-after: auto;
+      }
+
+      .sheet {
+        min-height: 9.72in;
+        box-shadow: none;
+        border: 1px solid #111;
+        border-radius: 8px;
+        padding: 0.28in;
+      }
+
+      .control-card, .disclaimer {
+        display: none;
+      }
+
+      .sheet-title h3 {
+        font-size: 22pt;
+      }
+
+      .section h4 {
+        font-size: 15pt;
+      }
+
+      .line-text, .steps li, .arrange-list li, .summary-list li {
+        border-bottom-color: #111;
+      }
+
+      .signal-box {
+        border-color: #111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="技巧列表">
+      <div class="brand">
+        <svg class="slate-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="6" width="48" height="54" rx="7" fill="#fff" stroke="#111827" stroke-width="3"/>
+          <circle cx="17" cy="15" r="4" fill="none" stroke="#111827" stroke-width="3"/>
+          <path d="M18 28h28M18 36h28M18 44h28" stroke="#006C75" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>IDC 24项技巧发展准备板</h1>
+          <p>正反面卡片 · 手机查阅 · 双面打印</p>
+        </div>
+      </div>
+      <input id="searchInput" class="search" type="search" placeholder="搜索技巧 / 手势 / 要求" />
+      <div class="actions">
+        <button class="icon-button" id="printAllBtn" type="button" title="打印全部正反面">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+          打印
+        </button>
+        <button class="icon-button" id="copyBtn" type="button" title="复制当前链接">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1l-1.6 1.6"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>
+          链接
+        </button>
+      </div>
+      <nav id="skillList" class="skill-list"></nav>
+    </aside>
+
+    <main class="workspace">
+      <div class="topbar">
+        <div class="title-block">
+          <h2>一项技巧，一正一反</h2>
+          <p>内容来自本地整理版 IDC 24 项技巧发展准备板。公开链接版本不嵌入官方商标图片，仅作为同学间备课学习辅助。</p>
+        </div>
+        <div class="view-toggle" aria-label="切换正反面">
+          <button id="frontBtn" type="button" aria-pressed="true">第一面</button>
+          <button id="backBtn" type="button" aria-pressed="false">第二面</button>
+        </div>
+      </div>
+      <div id="mobilePicker" class="mobile-picker" aria-label="移动端技巧选择"></div>
+      <section id="boardShell" class="board-shell" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="printStack" class="print-stack"></div>
+
+  <script>
+    const skills = [{"number": "01", "name": "装备的组合、调整、准备、穿戴和拆卸", "officialName": "装备的组合、调整、准备、穿戴和拆卸", "performance": "平静水域训练期间组装及拆卸水肺装备五次；平静水域潜水3结束前至少三次，最后一次几乎没有或完全没有协助；平静水域潜水5结束前至少五次，最后两次几乎没有或完全没有协助；装备固定并呈流线型，示范使用后的正确保养。", "value": "装备稳定、管线不拖垂，潜水更省力，也更不容易碰触水底或水中生物。", "steps": ["组装 BCD、气瓶、调节器和低压充气管，确认方向和连接正确。", "穿戴并调整面镜、蛙鞋、呼吸管、BCD、水肺装备及配重，使用正确抬举技巧。", "固定管线、带子和备用气源，让装备呈流线型。", "拆卸后泄压、盖防尘盖，示范冲洗、保养和安全放置。"], "skillSignals": "组装装备、调整带子、固定管线。", "commonSignals": "OK、看我。", "arrangement": ["岸上或水边，学员半圆面对装备；助理在侧后方观察气瓶和管线。", "我先慢速示范一次完整组装、穿戴、检查、拆卸。", "学员两两潜伴练习；我逐组检查，助理看未操作学员和气瓶安全。", "出现气瓶松、管线缠、气瓶阀方向错，立即暂停并从该步骤重做。", "全组完成后统一总结。"], "summary": {"正面鼓励": "你把备用气源和低压管固定住，装备线条很干净。", "实际问题": "气瓶可能装得太高、太低或太松。", "解决方案": "重新定位气瓶，拉紧气瓶固定带，再做下水前安全检查。", "重申表现要求": "正确组装、调整、穿戴、拆卸，并让装备呈流线型。", "重申价值": "装备整洁会让你水下更轻松，也更保护环境。"}, "starred": false}, {"number": "02", "name": "下水前的安全检查 (BWRAF)", "officialName": "下水前的安全检查 (BWRAF)", "performance": "与潜伴进行下水前的安全检查；按 BCD、Weights、Releases、Air、Final OK 检查。", "value": "入水前发现问题，比水下解决问题更安全、更快。", "steps": ["BCD：检查充气、泄气和低压充气管。", "Weights：检查配重系统位置、快卸方向和固定。", "Releases：检查所有快卸扣、肩带、腰带和气瓶带。", "Air：确认气瓶打开、压力足够、主二级和备用气源可用。", "Final OK：面镜、蛙鞋、电脑/表、手势确认后入水。"], "skillSignals": "BCD 检查、空气检查、最后 OK。", "commonSignals": "OK、不 OK。", "arrangement": ["入水点前，潜伴两两面对面；我站在正前方，助理站队尾。", "我示范 BWRAF 顺序，强调每一步要触摸和确认。", "学员按潜伴组执行；助理检查队尾，我检查队首。", "漏掉步骤或只口头说不实际检查，回到漏掉的步骤重做。", "全部潜伴组 OK 后再进入入水流程。"], "summary": {"正面鼓励": "你检查空气时同时确认了主二级和备用气源。", "实际问题": "常见错误是忘记检查快卸扣或气瓶阀。", "解决方案": "固定使用 BWRAF 顺序，不跳步。", "重申表现要求": "与潜伴完成完整下水前安全检查。", "重申价值": "这能把多数装备问题挡在入水前。"}, "starred": false}, {"number": "03", "name": "深水区入水", "officialName": "深水区入水", "performance": "示范正确的深水区入水法；入水前检查入水区，适度充气 BCD，按住面镜和调节器，入水后比 OK 并离开入水区。", "value": "稳定入水能保护自己、潜伴和装备，也让后续集合更顺。", "steps": ["检查入水区，与潜伴确认。", "BCD 适度充气，调节器在口中，手固定面镜和二级头。", "使用适合潜点的深水区入水法入水。", "入水后建立正浮力，比 OK，游离入水区。"], "skillSignals": "检查入水区、固定面镜/调节器、入水后 OK。", "commonSignals": "OK、集合。", "arrangement": ["学员在入水点排队，保持间距；助理在水面接应，我在入水点示范。", "我先示范并停在水面给 OK。", "学员一次一人入水，助理引导已入水学员离开入水区集合。", "未检查入水区、调节器不在口中或未建立正浮力，立即纠正并重做流程。", "全员集合后继续下一项。"], "summary": {"正面鼓励": "你入水后马上比 OK 并离开入水区，流程清楚。", "实际问题": "入水时容易忘记按住面镜和调节器。", "解决方案": "入水前先做固定动作，再迈步或后滚。", "重申表现要求": "安全、受控地完成深水区入水并建立正浮力。", "重申价值": "稳定入水让团队更安全，也减少混乱。"}, "starred": false}, {"number": "04", "name": "水面浮力检查", "officialName": "水面浮力检查", "performance": "排空或仅留少量空气在 BCD 中，憋住一口正常吸入的空气，身体漂浮在水面齐眼高度；必要时调整配重和 trim。", "value": "配重合适，下潜、悬浮和上升都会更轻松。", "steps": ["在水深无法站立的水面建立安全位置，调节器或呼吸管在口中。", "排空或仅留少量 BCD 空气。", "憋住一口正常吸入的空气，观察是否齐眼漂浮。", "太高减重，太低加重；调整后重新检查。"], "skillSignals": "泄气、齐眼高度、加/减配重。", "commonSignals": "OK、不 OK。", "arrangement": ["学员在水面一字或半圆排列，面向我；助理在外侧照看。", "我示范齐眼漂浮标准。", "学员一对一检查，我逐个观察并给调整手势。", "BCD 没排空或吸气过大，先纠正再重测。", "完成后潜伴确认配重和 trim。"], "summary": {"正面鼓励": "你排空 BCD 后能稳定在齐眼高度。", "实际问题": "常见错误是 BCD 没有完全泄气。", "解决方案": "抬高泄气阀并确认气泡排出，再做浮力检查。", "重申表现要求": "正常吸气时齐眼漂浮，并按需要调整配重。", "重申价值": "合适配重是轻松下潜和保护环境的基础。"}, "starred": false}, {"number": "05", "name": "呼吸管与调节器的互换", "officialName": "呼吸管与调节器的互换", "performance": "在不把脸抬出水面的情况下，重复呼吸管和调节器的互换至少两次，并清除积水后重新呼吸。", "value": "在水面既能省气，也能随时切回调节器保持安全。", "steps": ["脸保持在水中，先从呼吸管正常呼吸。", "换到调节器，清除积水后小心吸第一口气。", "换回呼吸管，清除积水后继续呼吸。", "至少完成两次互换，脸不离开水面。"], "skillSignals": "呼吸管、调节器、清除积水。", "commonSignals": "OK、看我。", "arrangement": ["浅水或水面，学员半圆脸朝水中；助理在外侧看浮力。", "我示范一次慢动作互换，夸张展示清除积水。", "学员逐个练习，其他学员保持正浮力观看。", "抬头出水、未清除积水或第一口气太急，立即停下重做。", "每人完成两次后给 OK。"], "summary": {"正面鼓励": "你换回呼吸管后没有抬头，清除积水很干净。", "实际问题": "容易把脸抬出水面清水。", "解决方案": "保持脸在水中，用猛吹或适合呼吸管的方法排水。", "重申表现要求": "脸不离水，至少完成两次呼吸管/调节器互换。", "重申价值": "这个技巧让你水面移动更省气、更从容。"}, "starred": false}, {"number": "06", "name": "下潜的五个步骤，运用浮力控制停止下潜不接触底部", "officialName": "下潜的五个步骤，运用浮力控制停止下潜不接触底部", "performance": "和潜伴一起运用下潜五步骤下潜到水深无法站立的水中；运用浮力控制停止下潜，并停留在不会接触水底的位置。", "value": "你能到达目标深度，同时不撞底、不搅沙、不伤害环境。", "steps": ["Signal：和潜伴做下潜手势。", "Orient：确认方向和下潜参考物。", "Regulator / Time：调节器在口中，检查时间/电脑。", "Deflate / Equalize：泄气、平衡压力，必要时少量充气控制速度。", "到达接近水底前停住，不接触底部。"], "skillSignals": "下潜、平衡耳压、停止下潜。", "commonSignals": "OK、看我。", "arrangement": ["深水区，学员潜伴组在水面面向我；助理在队伍后方。", "我示范下潜五步骤，并在离底前停住。", "学员按潜伴组依次下潜；助理照看未下潜组。", "下潜过快、未平衡或触底，立即中止并回到水面/浅区重做。", "到位后给 OK，继续下一项。"], "summary": {"正面鼓励": "你在接近水底前用少量充气停住了。", "实际问题": "常见错误是泄气太快导致下潜过快。", "解决方案": "分段泄气，持续平衡压力，必要时少量充气。", "重申表现要求": "完成下潜五步骤，并用浮力控制不接触底部。", "重申价值": "受控下潜让你安全，也保护水底环境。"}, "starred": false}, {"number": "07", "name": "调节器寻回和清除积水*", "officialName": "调节器寻回和清除积水*", "performance": "从背后寻回调节器，使用吐气或按压排气按钮清除调节器积水，并重新呼吸；5分演示须维持中性浮力。", "value": "调节器离口时，你能快速恢复呼吸，保持冷静。", "steps": ["调节器离口时持续吐气，保持呼吸道开放。", "用手臂横扫或顺管摸索找回二级头。", "放入口中，用吐气或排气按钮清除积水。", "小心吸第一口气，确认正常呼吸并 OK。"], "skillSignals": "调节器离口、寻回、清除积水。", "commonSignals": "OK、看我。", "arrangement": ["水下中性浮力或不敏感底部上方，学员扇形面对我；助理在侧后方。", "我慢速夸张示范，特别展示持续吐气和两种清除法。", "学员逐个练习；助理看其他学员位置和浮力。", "停止吐气、找不到调节器或第一口气太急，立即纠正并重做。", "完成后比 OK。"], "summary": {"正面鼓励": "你调节器离口时一直有气泡，呼吸道控制正确。", "实际问题": "调节器离口时容易停止吐气。", "解决方案": "只要调节器不在口中，就持续发声或吐小气泡。", "重申表现要求": "寻回、清除积水并恢复呼吸；5分要保持中性浮力。", "重申价值": "这个技巧让你遇到二级头脱落时不慌乱。"}, "starred": true}, {"number": "08", "name": "面镜脱卸，重新带回和清除积水*", "officialName": "面镜脱卸，重新带回和清除积水*", "performance": "脱下、戴回面镜，并清除面镜内积水；5分演示须维持中性浮力。", "value": "面镜进水或脱落时，你能继续潜水并恢复清晰视线。", "steps": ["正常呼吸，慢慢脱下面镜。", "重新戴回面镜，确认裙边没有压到头发、头罩或面镜带。", "按住上缘或按正确位置，头部到位。", "从鼻子持续呼气，清除面镜积水。"], "skillSignals": "脱下面镜、整理裙边、鼻子呼气排水。", "commonSignals": "OK、看我。", "arrangement": ["水下中性浮力或稳定位置，学员扇形面对我；助理在外侧。", "我先示范脱、戴、排水，动作慢且面向所有学员。", "学员逐个练习；其他学员保持原位观看。", "鼻子吸水、裙边折叠或排水不干净，及时暂停并重做对应步骤。", "完成后 OK，确认呼吸和视线。"], "summary": {"正面鼓励": "你戴回面镜后先整理裙边，再排水，步骤很清楚。", "实际问题": "面镜裙边可能压到头发导致漏水。", "解决方案": "戴回后先摸一圈裙边，再从鼻子持续呼气排水。", "重申表现要求": "脱下、戴回并清除面镜积水；5分要保持中性浮力。", "重申价值": "视线恢复快，潜水就更安全、更自信。"}, "starred": true}, {"number": "09", "name": "空气耗尽练习和使用备用气源(原地)", "officialName": "空气耗尽练习和使用备用气源(原地)", "performance": "做出“空气耗尽/空气用完”手势；从另一位潜水员提供的备用气源呼吸至少30秒，原地保持沟通和潜伴接触。", "value": "空气问题发生时，你知道第一件事是沟通并取得可呼吸气源。", "steps": ["比出空气耗尽手势。", "定位并取得潜伴的备用气源。", "清除积水并从备用气源正常呼吸。", "保持潜伴接触、沟通和稳定浮力。"], "skillSignals": "空气耗尽、备用气源、保持接触。", "commonSignals": "OK、停。", "arrangement": ["水下原地，学员潜伴组面对我；助理在侧后方看其他组。", "我和助理示范供气者/受气者位置。", "每组轮流练习，先受气者后供气者。", "未比手势、找错备用气源或潜伴分开，立即停止重做。", "稳定呼吸满30秒后给 OK。"], "summary": {"正面鼓励": "你先清楚比出空气耗尽，再取得备用气源。", "实际问题": "紧张时可能忘记手势，直接抓装备。", "解决方案": "先手势沟通，再拿备用气源并保持潜伴接触。", "重申表现要求": "原地使用备用气源呼吸至少30秒。", "重申价值": "清楚沟通能把空气问题变成可控流程。"}, "starred": false}, {"number": "10", "name": "备用气源上升", "officialName": "备用气源上升", "performance": "使用备用气源正确上升，并在水面建立正浮力；练习中保持潜伴接触、沟通和受控上升。", "value": "空气耗尽时，你能和潜伴一起安全到达水面。", "steps": ["受气者比空气耗尽，取得备用气源并恢复正常呼吸。", "供气者和受气者保持接触并沟通。", "一起控制速度和浮力上升。", "到水面后建立正浮力，受气者按要求口吹充气 BCD。"], "skillSignals": "空气耗尽、共用空气上升、建立正浮力。", "commonSignals": "上升、OK。", "arrangement": ["深水区，潜伴组面对我；助理在水面或侧后方监控。", "我与助理示范一次完整备用气源上升。", "学员两人一组轮流扮演供气者和受气者。", "分开、上升过快、未建立正浮力，立即纠正并重新练习。", "全组完成后在水面总结。"], "summary": {"正面鼓励": "你上升时一直保持和潜伴接触。", "实际问题": "共享空气后容易急着上升导致速度过快。", "解决方案": "先恢复正常呼吸，再一起开始受控上升。", "重申表现要求": "使用备用气源正确上升并在水面建立正浮力。", "重申价值": "这个技巧让潜伴团队能一起解决空气耗尽。"}, "starred": false}, {"number": "11", "name": "从不断漏气的调节器呼吸", "officialName": "从不断漏气的调节器呼吸", "performance": "从模拟不断漏气的调节器进行有效呼吸至少30秒。", "value": "调节器漏气时，你仍能短时间呼吸并做出安全决定。", "steps": ["保持调节器在口中，不用嘴唇封死咬嘴周围。", "头略转向一侧，让大量气泡从旁边排出。", "用舌头挡水，小心吸气。", "有效呼吸至少30秒，前后检查空气供应量。"], "skillSignals": "漏气调节器、头转侧边、小心呼吸。", "commonSignals": "OK、看我。", "arrangement": ["水下原地，学员扇形面对我；助理在外侧看浮力。", "我示范漏气呼吸的口部和头部位置。", "学员逐个练习30秒，其他学员观察。", "嘴唇封死咬嘴、呛水或头部位置错误，停止并重做。", "完成后检查压力并 OK。"], "summary": {"正面鼓励": "你把头转向侧边，气泡没有直接冲面镜。", "实际问题": "常见错误是嘴唇把咬嘴封得太紧。", "解决方案": "放松嘴唇，用舌头挡水，小口谨慎吸气。", "重申表现要求": "从不断漏气的调节器有效呼吸至少30秒。", "重申价值": "漏气时还能呼吸，能为你争取处理时间。"}, "starred": false}, {"number": "12", "name": "中性浮力，上升和下降 – 使用低压充气阀", "officialName": "中性浮力，上升和下降 – 使用低压充气阀", "performance": "使用低压充气阀调整 BCD 空气达到中性浮力，并通过吸气和吐气，以有控制的方式缓慢上浮和下沉。", "value": "你能用浮力和呼吸控制位置，而不是用手脚撑水底。", "steps": ["少量充气或泄气，等待浮力反应。", "达到中性浮力后保持缓慢深长呼吸。", "吸气时轻微上升，吐气时轻微下降。", "不踢动、不划水，不憋气。"], "skillSignals": "少量充气、少量泄气、呼吸控制升降。", "commonSignals": "OK、停。", "arrangement": ["水下安全区域，学员扇形面对我；助理在外侧看深度变化。", "我示范少量充气、等待、用呼吸微调。", "学员逐个练习，其他学员保持位置。", "充太多、泄太多、用手脚推底，立即停下重新建立中性浮力。", "稳定后给 OK。"], "summary": {"正面鼓励": "你每次只加一点气，并等待浮力变化。", "实际问题": "常见错误是连续按充气阀导致上浮。", "解决方案": "少量调整，停一下，用呼吸微调。", "重申表现要求": "用低压充气阀达到中性浮力，并受控上升下降。", "重申价值": "好的浮力控制会让你看起来轻松，也保护环境。"}, "starred": false}, {"number": "13", "name": "上升的五个步骤", "officialName": "上升的五个步骤", "performance": "运用上升的五个步骤进行升水，主要以 BCD 控制浮力；在不接触水底的情况下，从模拟敏感水底环境上升到水面。", "value": "有步骤地上升能控制速度、保护头顶空间并保持团队沟通。", "steps": ["向潜伴比上升手势。", "检查时间/潜水电脑。", "一手高举过头，另一手握 BCD 泄气装置。", "向上和周围看，缓慢向上游。", "水面建立正浮力。"], "skillSignals": "上升、检查时间、泄气控制。", "commonSignals": "OK、慢。", "arrangement": ["水下集合点，学员潜伴组面对我；助理在侧后方。", "我慢速示范五步骤，强调看上方和泄气控制。", "学员按潜伴组上升，我和助理分别监控速度和队形。", "未比手势、上升太快或忘记水面充气，立即纠正并复练。", "水面集合后总结。"], "summary": {"正面鼓励": "你上升前先和潜伴沟通，步骤完整。", "实际问题": "常见错误是用 BCD 充气上升。", "解决方案": "上升中用泄气控制浮力，靠缓慢踢动上升。", "重申表现要求": "完成上升五步骤，并受控升水。", "重申价值": "受控上升让每一次潜水结束都更安全。"}, "starred": false}, {"number": "14", "name": "有控制式紧急游泳上升", "officialName": "有控制式紧急游泳上升", "performance": "模拟有控制式紧急游泳上升；水中水平或斜向游动至少9米/30英尺并持续发出声音吐气；开放水域执行时从6-9米/20-30英尺上升，到水面建立正浮力。", "value": "当没有可用备用气源且距离水面可控时，你知道如何不断吐气并安全上升。", "steps": ["调节器始终在口中，不丢配重。", "做上升手势，开始持续发声吐气。", "游动/上升时手放在 BCD 或干衣排气阀，排出多余空气。", "控制速度，持续吐气；有问题就停止并恢复正常呼吸。", "到水面后口吹充气 BCD 或按要求建立正浮力。"], "skillSignals": "CESA、持续吐气、排气控制。", "commonSignals": "上升、停。", "arrangement": ["平静水域先水平或斜向练习；开放水域按标准使用控制绳，一次一名学员。", "我与学员保持接触并能控制上升；助理照看其他学员。", "我示范持续发声、调节器在口中、手控排气。", "学员逐个执行；停止发声、拿出调节器或速度失控，立即中止并重做。", "水面建立正浮力后总结。"], "summary": {"正面鼓励": "你全程调节器在口中，并持续发声吐气。", "实际问题": "常见错误是上升中停止吐气。", "解决方案": "从开始到水面持续发声；如果中断就停止并恢复正常呼吸。", "重申表现要求": "受控完成 CESA，并在水面建立正浮力。", "重申价值": "这个技巧是空气紧急情况下的最后上升选择。"}, "starred": false}, {"number": "15", "name": "口吹 BCD 悬浮至少60秒", "officialName": "口吹 BCD 悬浮至少60秒", "performance": "以口吹方式将 BCD 充气，在水中悬浮至少一分钟，不踢动或划水。", "value": "低压充气失效时，你仍能手动控制浮力。", "steps": ["排空 BCD，扶好调节器二级头。", "调节器不在口中时持续吐气泡。", "一次只口吹少量空气进 BCD，吹完松开按钮。", "达到中性浮力后用呼吸微调，悬浮60秒。"], "skillSignals": "口吹充气、松开按钮、悬浮60秒。", "commonSignals": "OK、停。", "arrangement": ["水深无法站立的水中，学员扇形面对我；助理在侧后方。", "我示范口吹少量充气、等待和呼吸微调。", "学员逐个练习，助理监控上浮或下沉。", "忘记松开按钮、停止吐气或用手脚划水，立即纠正并重做。", "计时60秒完成后 OK。"], "summary": {"正面鼓励": "你每次只吹少量空气，并用呼吸稳定悬浮。", "实际问题": "常见错误是吹完还按着按钮，空气又漏掉。", "解决方案": "吹气后马上松开按钮，再观察浮力变化。", "重申表现要求": "口吹 BCD 悬浮至少60秒，不踢动或划水。", "重申价值": "这让你在充气阀故障时仍能控制自己。"}, "starred": false}, {"number": "16", "name": "不戴面镜水底游泳", "officialName": "不戴面镜水底游泳", "performance": "无面镜游动至少15米/50英尺，然后戴回面镜并清除面镜内积水。", "value": "面镜掉落时，你还能保持方向、呼吸和行动能力。", "steps": ["脱下面镜后先原地正常呼吸，适应鼻子进水感。", "跟随方向或潜伴引导，慢速游动至少15米/50英尺。", "重新戴回面镜，确认裙边位置。", "从鼻子呼气清除积水。"], "skillSignals": "无面镜、潜伴引导、戴回排水。", "commonSignals": "OK、看我。", "arrangement": ["水下设定短距离路线，学员两两潜伴；助理在终点侧。", "我示范无面镜呼吸和慢速游动。", "学员逐个或潜伴组练习，一人做、一人看护。", "方向丢失、鼻子吸水或浮力失控，暂停、稳定呼吸后重做。", "戴回并清水后 OK。"], "summary": {"正面鼓励": "你先稳定呼吸再开始游动，没有急着冲出去。", "实际问题": "容易用鼻子吸水导致紧张。", "解决方案": "只用嘴从调节器呼吸，必要时从鼻子轻轻吐气。", "重申表现要求": "无面镜游动至少15米/50英尺，再戴回并清除积水。", "重申价值": "面镜问题不会让你失去控制。"}, "starred": false}, {"number": "17", "name": "在水底脱下和穿回配重系统", "officialName": "在水底脱下和穿回配重系统", "performance": "在水深无法站立的水底，脱下、穿回、调整和固定全部或部分配重系统，同时浮力、身体姿势和深度都要维持控制。", "value": "你能处理配重系统问题，同时不失去深度和姿势控制。", "steps": ["调节器保持在口中，稳定身体和浮力。", "抓紧配重系统，解开并控制住，避免掉落。", "按装备类型重新穿回或装回配重口袋。", "调整并固定，检查管线/带子没有被压住或缠住。"], "skillSignals": "配重系统、抓紧不掉、检查管线。", "commonSignals": "OK、停。", "arrangement": ["水底稳定区域，学员扇形面对我；助理在侧后方观察浮力。", "我示范抓紧、拆下、穿回、检查。", "学员逐个练习；其他学员保持距离观看。", "配重掉落、身体姿势失控或管线缠绕，立即纠正并从稳定位置重做。", "完成后潜伴检查装备位置。"], "summary": {"正面鼓励": "你全程抓紧配重，没有让它下坠。", "实际问题": "穿回时管线可能被配重压住。", "解决方案": "固定后用手检查管线和带子，再给 OK。", "重申表现要求": "水底脱下、穿回、调整和固定配重系统，并控制浮力、姿势和深度。", "重申价值": "配重可控，身体才可控。"}, "starred": false}, {"number": "18", "name": "在水底脱下和重新穿回水肺装备", "officialName": "在水底脱下和重新穿回水肺装备", "performance": "在水深无法站立的水底，在最少协助下脱下、穿回、调整和固定水肺装备，同时浮力、身体姿势和深度都要维持控制。", "value": "装备卡住或需要调整时，你能水下处理，不慌乱、不失控。", "steps": ["调节器保持在口中，控制呼吸和浮力。", "解开固定带，控制住水肺装备，避免漂走或拉扯调节器。", "用适合装备的方法重新穿回。", "调整并固定肩带、腰带、胸带和管线，潜伴检查。"], "skillSignals": "脱下水肺、控制装备、检查固定。", "commonSignals": "OK、看我。", "arrangement": ["水底稳定区域，学员扇形面对我；助理在外侧监控。", "我慢速示范，夸张展示调节器始终在口中和控制装备。", "学员逐个做，潜伴在旁待命但只在必要时协助。", "调节器被拉出口、装备漂走或带子纠缠，立即停下纠正。", "完成后全组检查装备固定。"], "summary": {"正面鼓励": "你脱下装备时一直控制住气瓶，没有让它漂走。", "实际问题": "常见错误是脱装备时把调节器拉出口中。", "解决方案": "先留出管线空间，慢慢脱，二级头始终咬住。", "重申表现要求": "水底脱下、穿回、调整和固定水肺装备，并控制浮力、姿势和深度。", "重申价值": "装备问题可处理，潜水信心会更强。"}, "starred": false}, {"number": "19", "name": "在水面脱下和重新穿回水肺装备", "officialName": "在水面脱下和重新穿回水肺装备", "performance": "在水深无法站立的深水区水面，在最少协助下脱下、穿回、调整和固定水肺装备。", "value": "在船边、岸边或需要减轻负担时，你能安全处理水肺装备。", "steps": ["在水面建立正浮力，呼吸管或调节器保持在口中。", "解开固定带并控制装备，不让它漂走。", "用适合装备的方法重新穿回。", "调整并固定，检查管线和带子。"], "skillSignals": "正浮力、脱下水肺、重新固定。", "commonSignals": "OK、停。", "arrangement": ["深水区水面，学员成一排或半圆；助理在外侧防止漂离。", "我示范脱下和穿回，强调呼吸管/调节器在口中。", "学员逐个练习，潜伴靠近准备协助。", "浮力不足、装备漂走或管线缠绕，先建立正浮力再重做。", "完成后全员检查固定并 OK。"], "summary": {"正面鼓励": "你脱下装备后仍保持正浮力并抓住装备。", "实际问题": "容易让装备漂离身体。", "解决方案": "脱下前先充好 BCD，手始终控制装备。", "重申表现要求": "水面最少协助下脱下、穿回、调整和固定水肺装备。", "重申价值": "这让你在出水或特殊入水时更从容。"}, "starred": false}, {"number": "20", "name": "在水面卸除和重新穿回配重系统", "officialName": "在水面卸除和重新穿回配重系统", "performance": "在水深无法站立的水面，在最少协助下脱下、穿回、调整和固定好配重系统。", "value": "需要调整配重或出水前减重时，你能安全完成。", "steps": ["在水面保持正浮力，呼吸管或调节器在口中。", "抓紧配重系统，解开并脱下。", "重新穿回或装回配重口袋。", "调整、固定并检查管线没有被压住或缠住。"], "skillSignals": "正浮力、配重快卸、检查固定。", "commonSignals": "OK、不 OK。", "arrangement": ["深水区水面，学员半圆面对我；助理在外侧照看浮力。", "我示范抓紧配重、脱下、穿回和检查。", "学员逐个练习，潜伴在旁准备协助。", "浮力不足、配重掉落或穿回后管线纠缠，立即纠正并重做。", "完成后潜伴检查固定。"], "summary": {"正面鼓励": "你卸除配重时一直抓紧，没有让配重下沉。", "实际问题": "配重穿回时可能压住管线或带子。", "解决方案": "固定后用手摸查管线，再做 OK 确认。", "重申表现要求": "水面最少协助下卸除、重新穿回、调整和固定配重系统。", "重申价值": "配重处理熟练，会让水面流程更安全。"}, "starred": false}, {"number": "21", "name": "头先式下潜，从口中移除呼吸管。", "officialName": "头先式下潜，从口中移除呼吸管。", "performance": "在深水区穿戴浮潜装备，弯腰、头手朝下穿入水面，同时双腿抬出水面，从水面下潜；下潜时从口中移除呼吸管；潜伴采用一上一下方式练习。", "value": "正确头先式下潜更省力，也避免下潜时吸入呼吸管内的水。", "steps": ["放松呼吸，深呼吸一次后闭气。", "弯腰，头手朝下穿入水面。", "双腿抬出水面，利用身体重量下潜。", "下潜时从口中移除呼吸管；上升前向上看、手向上举。"], "skillSignals": "头先式下潜、移除呼吸管、一上一下潜伴。", "commonSignals": "OK、上升。", "arrangement": ["深水区水面，学员两两潜伴；一人在水面观察，一人下潜。", "我在水面示范头手朝下和双腿抬出水面。", "学员按潜伴组轮流练习；助理在水面监控。", "呼吸管未移出口中、姿势不垂直或潜伴同时下潜，立即纠正。", "每人完成后换潜伴角色。"], "summary": {"正面鼓励": "你下潜时双腿抬出水面，身体自然带你往下。", "实际问题": "常见错误是呼吸管还含在口中下潜。", "解决方案": "头入水后马上移出口中，上升后再清除呼吸管积水。", "重申表现要求": "头先式下潜，并在下潜时从口中移除呼吸管。", "重申价值": "这个技巧让浮潜下潜更省力、更安全。"}, "starred": false}, {"number": "22", "name": "解开低压充气管", "officialName": "解开低压充气管", "performance": "在浅水区将低压充气管从 BCD 充气阀上解开，水中或水面皆可；练习后重新接回。", "value": "当充气阀卡住时，你能切断持续充气来源，避免过度正浮力。", "steps": ["模拟充气阀卡住，保持身体稳定。", "将管线推向连接处，释放锁扣。", "解开低压充气管，同时排出 BCD 内空气控制浮力。", "练习结束后重新接回管线。"], "skillSignals": "充气阀卡住、解开低压管、排气控制。", "commonSignals": "停、OK。", "arrangement": ["浅水区水面或水下，学员半圆面对我；助理照看未操作学员。", "我示范推向连接处再解开，强调同步排气。", "学员逐个练习；其他学员保持位置。", "解不开、只顾管线不排气或上浮，立即停下纠正。", "解开并重新接回后 OK。"], "summary": {"正面鼓励": "你解开管线时同时排气，浮力控制住了。", "实际问题": "常见错误是只解管线，忘记排出 BCD 空气。", "解决方案": "解管线的同时准备泄气，避免过度正浮力。", "重申表现要求": "解开低压充气管，并在练习后重新接回。", "重申价值": "这能帮你处理充气阀卡住的紧急情况。"}, "starred": false}, {"number": "23", "name": "重新固定松开的气瓶固定带", "officialName": "重新固定松开的气瓶固定带", "performance": "在任何一次平静水域潜水时，示范在水面或水中重新固定已松开的气瓶固定带。", "value": "气瓶松动时，能让潜伴装备重新稳定，避免水下失衡。", "steps": ["确认潜伴稳定并保持正浮力或稳定支撑。", "游到潜伴身后，找到气瓶固定带。", "松开后重新拉紧并固定。", "确认气瓶高度和固定带牢靠，潜伴 OK。"], "skillSignals": "气瓶带松、到潜伴身后、重新固定。", "commonSignals": "OK、停。", "arrangement": ["水面或水中稳定区域，学员两两潜伴；助理在侧后方观察浮力。", "我与助理示范气瓶带松开和重新固定。", "学员轮流扮演处理者和被处理者。", "失去正浮力、身体姿势不稳或固定不牢，立即纠正并重做。", "处理后由潜伴互相比 OK。"], "summary": {"正面鼓励": "你先让潜伴稳定，再去处理气瓶带。", "实际问题": "常见错误是处理时两个人都失去平衡。", "解决方案": "被处理者先建立稳定位置，处理者再从身后操作。", "重申表现要求": "重新固定已松开的气瓶固定带。", "重申价值": "潜伴装备稳定，团队潜水才稳定。"}, "starred": false}, {"number": "24", "name": "紧急丢弃配重", "officialName": "紧急丢弃配重", "performance": "在水深无法站立的水面且 BCD 没有充气的情况下，打开配重系统快卸扣，完全抽出并丢弃足以让自己变成正浮力的配重铅块；丢弃前确认下方区域净空。", "value": "真正需要立即浮力时，你能快速让自己变成正浮力。", "steps": ["在水面确认调节器位置正确，BCD 无充气或已排空。", "检查下方没有潜水员或敏感水底。", "找到配重快卸，打开并完全抽出。", "丢弃足以获得正浮力的配重，确认自己浮起。"], "skillSignals": "排空 BCD、检查下方、丢弃配重。", "commonSignals": "OK、停。", "arrangement": ["深水区水面一对一进行；助理负责下方和周围净空。", "我示范排空 BCD、检查下方、打开快卸并丢弃。", "学员逐个操作；可用绳索/篮子保护配重，但不改变丢弃动作。", "未检查下方、只解开未抽出或浮力过大无法控制，立即纠正。", "建立正浮力后 OK，回收配重并总结。"], "summary": {"正面鼓励": "你丢弃前先检查下方，安全意识很好。", "实际问题": "常见错误是打开快卸但没有完全抽出配重。", "解决方案": "打开后把足以形成正浮力的配重完全抽离并放开。", "重申表现要求": "在 BCD 未充气的水面丢弃足够配重，获得正浮力。", "重申价值": "这是紧急时快速保命的浮力动作。"}, "starred": false}];
+    const state = {
+      selected: 0,
+      side: "front",
+      query: ""
+    };
+
+    const el = {
+      list: document.getElementById("skillList"),
+      mobile: document.getElementById("mobilePicker"),
+      shell: document.getElementById("boardShell"),
+      search: document.getElementById("searchInput"),
+      frontBtn: document.getElementById("frontBtn"),
+      backBtn: document.getElementById("backBtn"),
+      printAll: document.getElementById("printAllBtn"),
+      copy: document.getElementById("copyBtn"),
+      printStack: document.getElementById("printStack")
+    };
+
+    function esc(value) {
+      return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function iconNumber(skill) {
+      return `<span class="num">${skill.number}</span>`;
+    }
+
+    function filteredSkills() {
+      const q = state.query.trim().toLowerCase();
+      if (!q) return skills.map((skill, index) => [skill, index]);
+      return skills
+        .map((skill, index) => [skill, index])
+        .filter(([skill]) => JSON.stringify(skill).toLowerCase().includes(q));
+    }
+
+    function renderNav() {
+      const rows = filteredSkills();
+      el.list.innerHTML = rows.length ? rows.map(([skill, index]) => `
+        <button class="skill-tab" type="button" aria-selected="${index === state.selected}" data-index="${index}">
+          ${iconNumber(skill)}
+          <span class="label">${esc(skill.name)}</span>
+        </button>
+      `).join("") : `<div class="empty">没有匹配的技巧。</div>`;
+
+      el.mobile.innerHTML = rows.map(([skill, index]) => `
+        <button type="button" aria-selected="${index === state.selected}" data-index="${index}">${skill.number}</button>
+      `).join("");
+    }
+
+    function renderFront(skill) {
+      return `
+        <article class="sheet front">
+          <header class="sheet-header">
+            <div class="wordmark">IDC SKILL</div>
+            <div class="sheet-title">
+              <h3>技巧发展准备板</h3>
+              <div class="skill-name">${skill.number} · ${esc(skill.name)}</div>
+            </div>
+            <div class="side-label">第一面</div>
+          </header>
+
+          <section class="section">
+            <h4>简介</h4>
+            <div class="field"><div class="label">技巧名称</div><div class="line-text">${esc(skill.officialName || skill.name)}</div></div>
+            <div class="field"><div class="label">表现要求</div><div class="line-text">${esc(skill.performance)}</div></div>
+            <div class="field"><div class="label">价值</div><div class="line-text">${esc(skill.value)}</div></div>
+            <div class="star-note ${skill.starred ? "visible" : ""}">5分提醒：此技巧要维持中性浮力完成技巧演示。</div>
+          </section>
+
+          <section class="section">
+            <h4>复习/叙述如何执行技巧</h4>
+            <ol class="steps">${skill.steps.map((step, i) => `<li><span class="marker">${i + 1}</span><span>${esc(step)}</span></li>`).join("")}</ol>
+          </section>
+
+          <section class="section">
+            <h4>手势 - 技巧有关和如何执行</h4>
+            <div class="signals">
+              <div class="signal-box"><strong>技巧相关</strong>${esc(skill.skillSignals)}</div>
+              <div class="signal-box"><strong>通用潜水</strong>${esc(skill.commonSignals)}</div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h4>安排</h4>
+            <ol class="arrange-list">${skill.arrangement.map((item, i) => `<li><span class="marker">${i + 1}</span><span>${esc(item)}</span></li>`).join("")}</ol>
+          </section>
+        </article>
+      `;
+    }
+
+    function renderBack(skill) {
+      const summary = skill.summary || {};
+      const rows = [
+        ["正面鼓励 - 技巧相关", summary["正面鼓励"]],
+        ["描述实际发生的问题", summary["实际问题"]],
+        ["强调适当的解决方法", summary["解决方案"]],
+        ["重申表现要求", summary["重申表现要求"]],
+        ["强调价值", summary["重申价值"]]
+      ];
+      return `
+        <article class="sheet back">
+          <header class="sheet-header">
+            <div class="wordmark">IDC SKILL</div>
+            <div class="sheet-title">
+              <h3>技巧发展准备板</h3>
+              <div class="skill-name">${skill.number} · ${esc(skill.name)}</div>
+            </div>
+            <div class="side-label">第二面</div>
+          </header>
+
+          <section class="section">
+            <h4>控制和传授提示</h4>
+            <ul class="summary-list">
+              <li><span class="marker">P</span><span>安排学生和助手的位置，保持在可直视范围内。</span></li>
+              <li><span class="marker">C</span><span>与学生和助手保持沟通，练习中及时给正面鼓励。</span></li>
+              <li><span class="marker">E</span><span>体现环境意识，避免触底、搅沙或影响水中生物。</span></li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h4>总结</h4>
+            <ul class="summary-list">${rows.map(([label, value]) => `<li><span class="marker">•</span><span><strong>${esc(label)}</strong>：${esc(value)}</span></li>`).join("")}</ul>
+          </section>
+
+          <section class="section">
+            <h4>备注</h4>
+            <div class="line-text">评分目标：简介 PR/V/R-D/S/Or 完整；示范正确、缓慢、夸张；总结 R/P/T/PR/V 完整。</div>
+          </section>
+        </article>
+      `;
+    }
+
+    function renderControl(skill) {
+      return `
+        <aside class="control-card">
+          <h4>当前技巧</h4>
+          <strong>${skill.number} · ${esc(skill.name)}</strong>
+          <div class="mini-meta">
+            <span>表现要求：${esc(skill.performance)}</span>
+            <span>价值：${esc(skill.value)}</span>
+          </div>
+          <div class="disclaimer">非官方学习辅助页面；请以 PADI 课程标准、教练手册和你的课程总监要求为准。</div>
+        </aside>
+      `;
+    }
+
+    function renderBoard() {
+      const skill = skills[state.selected] || skills[0];
+      const sheet = state.side === "front" ? renderFront(skill) : renderBack(skill);
+      el.shell.innerHTML = `${sheet}${renderControl(skill)}`;
+      el.frontBtn.setAttribute("aria-pressed", state.side === "front");
+      el.backBtn.setAttribute("aria-pressed", state.side === "back");
+      document.title = `${skill.number} ${skill.name} · IDC 24项技巧发展准备板`;
+      const hash = `#${skill.number}-${state.side}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
+
+    function renderPrintStack() {
+      el.printStack.innerHTML = skills.map(skill => `
+        <div class="print-page">${renderFront(skill)}</div>
+        <div class="print-page">${renderBack(skill)}</div>
+      `).join("");
+    }
+
+    function selectSkill(index) {
+      state.selected = Number(index);
+      renderNav();
+      renderBoard();
+    }
+
+    function attachEvents() {
+      el.list.addEventListener("click", event => {
+        const button = event.target.closest("button[data-index]");
+        if (button) selectSkill(button.dataset.index);
+      });
+      el.mobile.addEventListener("click", event => {
+        const button = event.target.closest("button[data-index]");
+        if (button) selectSkill(button.dataset.index);
+      });
+      el.search.addEventListener("input", event => {
+        state.query = event.target.value;
+        renderNav();
+      });
+      el.frontBtn.addEventListener("click", () => {
+        state.side = "front";
+        renderBoard();
+      });
+      el.backBtn.addEventListener("click", () => {
+        state.side = "back";
+        renderBoard();
+      });
+      el.printAll.addEventListener("click", () => window.print());
+      el.copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          el.copy.lastChild.textContent = "已复制";
+          window.setTimeout(() => (el.copy.lastChild.textContent = "链接"), 1200);
+        } catch (error) {
+          window.prompt("复制链接", location.href);
+        }
+      });
+    }
+
+    function initFromHash() {
+      const m = location.hash.match(/#(\d{2})-(front|back)/);
+      if (!m) return;
+      const found = skills.findIndex(skill => skill.number === m[1]);
+      if (found >= 0) state.selected = found;
+      state.side = m[2];
+    }
+
+    initFromHash();
+    renderNav();
+    renderBoard();
+    renderPrintStack();
+    attachEvents();
+    window.addEventListener("hashchange", () => {
+      initFromHash();
+      renderNav();
+      renderBoard();
+    });
+  </script>
+</body>
+</html>
